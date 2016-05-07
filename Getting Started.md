@@ -72,7 +72,7 @@ Then try running it. If everything is working properly it should say something a
 
 #Creating an Instance
 
-Once you have created you class you can then create an instance of it.
+Once you have created you class you can then create an instance of it. Place this code just under your previous `print` statement.
 
 ```lua
 local human = Human()
