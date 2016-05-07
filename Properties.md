@@ -9,7 +9,7 @@ class Human
 end
 ```
 
-A property definition begins with the keyword `property` and is then followed by a type and the name of the property. You can read more about types in more depth, but it is important to note that **types are optional**. That is, if you don't specify the type of a property it can be anything.
+A property definition begins with the keyword `property` and is then followed by a type and the name of the property. You can [[read more about types|Type Checking]] in more depth, but it is important to note that **types are optional**. That is, if you don't specify the type of a property it can be anything.
 
 You can also give properties default values by assigning it a value. This default value will automatically be used as the value unless you change it.
 
