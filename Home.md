@@ -9,6 +9,7 @@ I would follow these steps in order, especially the first few.
 3. [[Functions]]
 4. [[Inheritance]]
 4. [[Instance Variables]]
-4. [[File Environment]]
 5. [[Type Checking]]
 8. [[Enums]]
+4. [[File Environment]]
+8. [[Static Instances]]
