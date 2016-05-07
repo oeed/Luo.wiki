@@ -4,12 +4,11 @@ First of all, if you haven't done any object oriented programming before you mig
 
 I would follow these steps in order, especially the first few.
 
-1. [[Defining a basic class]]
-2. [[Creating an instance]]
-3. [[Using the static instance]]
-4. [[Instance variables]]
-4. [[File environment]]
-5. [[Type checking system]]
-6. [[Properties]]
-7. [[Functions]]
+1. [[Getting Started]]
+2. [[Properties]]
+3. [[Functions]]
+4. [[Inheritance]]
+4. [[Instance Variables]]
+4. [[File Environment]]
+5. [[Type Checking]]
 8. [[Enums]]
