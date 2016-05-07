@@ -78,7 +78,7 @@ Once you have created you class you can then create an instance of it. Place thi
 local human = Human()
 ```
 
-At this stage you can't actually do anything with your instance. Next you should read about [[properties|Properties]] and [[functions|Functions]].
+At this stage you can't actually do anything with your instance. Next you might want to read about [[properties|Properties]] and [[functions|Functions]].
 
 #Accessing the Static Instance
 
