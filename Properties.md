@@ -75,9 +75,60 @@ end
 *willSet*, *set* and *didSet* must have the property name as their only parameter.
 
 ###Specific Behaviour Details
+*While not necessary to get going, if you're doing much with property methods you should understand these.*
 
-*get* should return a value, if you don't return it will use `nil`.
+*get* should return a value, if you don't return `nil` will be used.
 
-If you do not assign `self.name` within *set*, the value will not change. 
+If you do not assign the new value (i.e. `self.name = newValue`) within *set*, the value will not change. 
 
+You **must not** assign the value within *willSet* or *didSet*. Doing so can cause discontinuity issues and confusing behaviour when subclassing. Do it in *set*, that's specifically what it's for.
 
+Likewise, although not as important, it's a good idea to only include code in *set* that's required for assigning the value. Code that is only related to to the value changing (such as invoking a redraw) should instead be in *willSet* or *didSet*.
+
+##Read Only Properties
+
+A property can be made read only by using the `readOnly` modifier. This must be placed after the property type and the property name (name as [[allowsNil|Type Checking#allowsNil]]). If the property doesn't specify a type it just needs to be before the name.
+
+```lua
+class Human
+	
+	property String readOnly name = "John"
+	property readOnly otherInfo
+	
+end
+```
+
+Read only properties can only be given a value by using a default value or by backing it with an instance variable (explained next). At no time are you able to set the value using a standard assignment. As a result it is illegal to give read only properties *willSet*, *set* or *didSet* property methods. Defining these **will** result in an error.
+
+###Instance Variable Backing
+
+While this method can be used for any property, it is most useful for use with read only properties as it allows the value to be changed from within the class, but not outside.
+
+As [[instance variables|Instance Variables]] cannot have the same name as a property your instance variable must have a different name. It is recommended use the property name prefixed with an underscore. For example, if you property was `name` you should call the instance variable `_name`.
+
+To link the instance variable to your property you need to create a *get* property method for your property that simply returns the instance variable.
+
+> **Note: ** instance variable backed properties will not automatically have the default value, you need to manually assign it in `initialise`.
+
+```lua
+class Human
+	
+	local _name
+	property String readOnly name
+
+	get name()
+		return _name
+	end
+	
+	function initialise(theName)
+		_name = theName
+	end
+	
+end
+```
+
+```lua
+local oliver = Human("Oliver")
+print(oliver.name) -- prints 'Oliver'
+oliver.name = "John" -- crashes
+```
