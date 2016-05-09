@@ -104,3 +104,34 @@ property {String = Number} modelNames -- this must be an dictionary where all ke
 ##Table Types Within Table Types
 
 For performance reasons, types such as `{String = {Number}}` are not allowed. They are possible to add, however, so if you feel like they should be make an issue.
+
+#Enum Types
+
+It also also possible to check whether a value is a valid [[enum|Enums]] value (i.e. the value is in the enum table somewhere).
+
+The type name for an enum is simply the class name, a fullstop/period and the name of the enum. The class does not have to subclass the class that defines the enum to use it.
+
+```lua
+class Car
+	
+	enum Number colours = {
+		RED = 1,
+		GREEN = 2,
+		BLUE = 4,
+		ORANGE = 8
+	}
+	
+	property Car.colours colour
+	
+end
+
+class Boat
+	
+	property Car.colours colour
+	
+	function paint(Car.colours colour)
+		self.colour = colour
+	end
+	
+end
+```
