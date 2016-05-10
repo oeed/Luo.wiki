@@ -79,19 +79,3 @@ local human = Human()
 ```
 
 At this stage you can't actually do anything with your instance. Next you might want to read about [[properties|Properties]] and [[functions|Functions]].
-
-#Accessing the Static Instance
-
-All classes automatically create a static instance when the program is loaded – you don't need to do anything to initialise it (which also means you can't pass any arguments).
-
-You can access it as such:
-
-```lua
-local humanStatic = Human.static
-```
-
-The static instance behaves like a normal instance, except there can only be one of them and it has specially defined functions and properties (i.e. it doesn't have the same properties and functions as a normal instance).
-
-In other languages static functions and properties are also known as class functions and properties.
-
-[[Learn more|Static Instances]] about using static instances.
