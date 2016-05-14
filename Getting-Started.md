@@ -3,7 +3,7 @@ Luo focuses on object-oriented programming. The first logical step to learning i
 
 # Defining a Class
 
-You _can_ define a class right in the file that uses it. To keep things organised, however, it's a good idea to split your project up to multiple files.
+You _can_ define a class right in the file that uses it. To keep things organised, however, it's a good idea to split your project into multiple files.
 For this example, we'll create a new file called `Human.luo`. This file will then contain the following code:
 
 ```lua
